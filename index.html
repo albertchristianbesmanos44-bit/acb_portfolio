@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Albert Christian B.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .hero-pattern {
+            background-image: url('images/bg1.jpg');
+        }
+
+        .modal {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .modal-content {
+            transition: transform 0.3s ease;
+        }
+
+        .modal:not(.open) {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .modal:not(.open) .modal-content {
+            transform: translateY(20px);
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .timeline-item:not(:last-child):after {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 24px;
+            height: calc(100% - 24px);
+            width: 2px;
+            background: #e5e7eb;
+        }
+
+        .stroke-text {
+            -webkit-text-stroke: 2px black;
+            text-stroke: 2px black;
+            color: white;
+        }
+
+        .project-modal-content img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+		
+		  .modal-content-container {
+        display: grid;
+        grid-template-columns: 1fr; /* Default to one column */
+        gap: 16px;
+    }
+
+    /* For medium screens and above (tablets, laptops) */
+    @media (min-width: 768px) {
+        .modal-content-container {
+            grid-template-columns: 1fr 1fr; /* Two columns layout */
+        }
+    }
+
+     .modal-content-container {
+        display: grid;
+        grid-template-columns: 1fr; /* Default to one column */
+        gap: 16px;
+    }
+
+    /* For medium screens and above (tablets, laptops) */
+    @media (min-width: 768px) {
+        .modal-content-container {
+            grid-template-columns: 1fr 1fr; /* Two columns layout */
+        }
+    }
+
+    .left-column {
+        padding-right: 16px;
+    }
+
+    .right-column {
+        padding-left: 16px;
+    }
+
+    /* Modal content and images */
+    .right-column img {
+	  width: 800px;
+            height: 800px;
+       
+        object-fit: cover;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+        transition: transform 0.3s;
+    }
+
+    .right-column img:hover {
+        transform: scale(1.05);
+    }
+
+    /* Open class to show modal */
+    .modal.open {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    /* Initially hidden modal */
+    .modal {
+        opacity: 0;
+        visibility: hidden;
+    }
+    </style>
+</head>
+<body class="font-sans bg-gray-50 text-gray-800">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-ruler-combined text-blue-600 text-2xl"></i>
+                <span class="text-xl font-bold">Albert Christian B.
+</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+               <a href="#home" class="block py-2 hover:text-blue-600 transition">Home</a>
+
+                <a href="#projects" class="block py-2 hover:text-blue-600 transition">Projects</a>
+                <a href="#educational" class="block py-2 hover:text-blue-600 transition">Education</a>
+
+                <a href="#experience" class="block py-2 hover:text-blue-600 transition">Experience</a>
+                <a href="#certifications" class="block py-2 hover:text-blue-600 transition">Certifications</a>
+                <a href="#skills" class="block py-2 hover:text-blue-600 transition">Skills</a>
+                <a href="#why-choose-me" class="block py-2 hover:text-blue-600 transition">Why Choose me?</a>
+
+                <a href="#contact" class="block py-2 hover:text-blue-600 transition">Contact</a>
+            </div>
+            <button id="aboutBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition">
+                About Myself
+            </button>
+            <button id="mobileMenuBtn" class="md:hidden text-gray-600">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+            <div id="mobileMenu" class="hidden absolute top-16 left-0 right-0 bg-white shadow-md py-2 px-4 md:hidden">
+             <a href="#home" class="block py-2 hover:text-blue-600 transition">Home</a>
+
+                <a href="#projects" class="block py-2 hover:text-blue-600 transition">Projects</a>
+                <a href="#educational" class="block py-2 hover:text-blue-600 transition">Education</a>
+
+                <a href="#experience" class="block py-2 hover:text-blue-600 transition">Experience</a>
+                <a href="#certifications" class="block py-2 hover:text-blue-600 transition">Certifications</a>
+                <a href="#skills" class="block py-2 hover:text-blue-600 transition">Skills</a>
+                <a href="#why-choose-me" class="block py-2 hover:text-blue-600 transition">Why Choose me?</a>
+
+                <a href="#contact" class="block py-2 hover:text-blue-600 transition">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+   <!-- Hero Section -->
+<!-- Hero Section -->
+<section id="home" class="hero-pattern min-h-screen flex items-center bg-gray-50 bg-cover bg-center relative">
+    <div class="absolute inset-0 bg-opacity-50 bg-blue-900"></div>
+    <div class="container mx-auto px-4 py-12 md:py-20 flex flex-col md:flex-row items-center relative z-10">
+        <div class="md:w-1/2 mb-10 md:mb-0 text-center md:text-left">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 stroke-text">I'm Albert Christian B.</h1>
+            <h3 class="text-3xl sm:text-4xl md:text-5xl font-bold text-b mb-4 stroke-text">Proficient CAD Specialist and Experienced BIM Modeler</h3>
+            <p class="text-xl text-black-200 font-bold mb-8">I am Albert, a Licensed National Certificate of Technical Drafting in the Philippines and an aspiring Professional CAD-Specialist and BIM Modeler with over 11 years of experience. I've worked with clients in Architecture, Engineering, and Construction businesses.</p>
+            <div class="flex justify-center md:justify-start space-x-4">
+                <a href="#projects" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-md transition">View Work</a>
+                <a href="#contact" class="border border-blue-600 text-blue-600 hover:bg-blue-50 px-6 py-3 rounded-md transition">Contact Me</a>
+            </div>
+        </div>
+        <div class="md:w-1/2 flex justify-center md:justify-end">
+            <div class="relative w-full max-w-md">
+                <!-- Update this to the person's photo -->
+                <div class="absolute -inset-4 bg-white rounded-xl opacity-30"></div>
+                <img src="images/avatar.png" alt="Albert Christian B." class="relative rounded-full shadow-lg w-60 h-60 object-cover border-4 border-white">
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Featured Projects</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Project 1 -->
+                <div class="project-card relative rounded-lg overflow-hidden shadow-md">
+                    <img src="images/RAR1.png" 
+                         alt="Repair and Renovation" 
+                         class="w-full h-64 object-cover">
+                    <div class="project-overlay absolute inset-0 bg-black bg-opacity-70 flex flex-col justify-center items-center opacity-0 transition-opacity p-6">
+                        <h3 class="text-white text-xl font-bold mb-2">Repair and Renovation</h3>
+                        <p class="text-gray-300 text-center mb-4">Project description.
+
+✔ 3D BIM Modeling in ArchiCAD
+✔ 3D BIM Modeling in Sketchup
+✔ 2D Drafting Details in ArchiCAD
+✔ 2D Drafting Details in AutoCAD
+✔ Quantity Take-off in ArchiCAD
+✔ Quantity Take-off in AutoCAD</p>
+                           <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition"  onclick="openModal(0)">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card relative rounded-lg overflow-hidden shadow-md">
+                    <img src="images/TRSB1.png"   alt="Two Storey Residential Building" 
+                         class="w-full h-64 object-cover">
+                    <div class="project-overlay absolute inset-0 bg-black bg-opacity-70 flex flex-col justify-center items-center opacity-0 transition-opacity p-6">
+                        <h3 class="text-white text-xl font-bold mb-2">Two Storey Residential Building</h3>
+                        <p class="text-gray-300 text-center mb-4">Project description.
+
+✔ Render with Lumion
+✔ 3D BIM Modeling in ArchiCAD
+✔ 3D BIM Modeling in Sketchup
+✔ 2D Drafting Details in ArchiCAD
+✔ 2D Drafting Details in AutoCAD
+✔ Quantity Take-off in ArchiCAD
+✔ Quantity Take-off in AutoCAD</p>
+                        <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition"  onclick="openModal(1)">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="project-card relative rounded-lg overflow-hidden shadow-md">
+                    <img src="images/PWD1.png" 
+                         alt="Plumbing Works 2D Detailing" 
+                         class="w-full h-64 object-cover">
+                    <div class="project-overlay absolute inset-0 bg-black bg-opacity-70 flex flex-col justify-center items-center opacity-0 transition-opacity p-6">
+                        <h3 class="text-white text-xl font-bold mb-2">Plumbing Works 2D Detailing</h3>
+                        <p class="text-gray-300 text-center mb-4">Project description.
+
+✔ 3D BIM Modeling in ArchiCAD
+✔ 3D BIM Modeling in Sketchup
+✔ 2D Drafting Details in ArchiCAD
+✔ 2D Drafting Details in AutoCAD
+✔ Quantity Take-off in ArchiCAD
+✔ Quantity Take-off in AutoCAD</p>
+                        <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition" onclick="openModal(2)">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+				
+				    <div class="project-card relative rounded-lg overflow-hidden shadow-md">
+                    <img src="images/SD1.png" 
+                         alt="Structural 2D Detailing" 
+                         class="w-full h-64 object-cover">
+                    <div class="project-overlay absolute inset-0 bg-black bg-opacity-70 flex flex-col justify-center items-center opacity-0 transition-opacity p-6">
+                        <h3 class="text-white text-xl font-bold mb-2">Structural 2D Detailing</h3>
+                        <p class="text-gray-300 text-center mb-4">Project description.
+
+✔ 3D BIM Modeling in ArchiCAD
+✔ 3D BIM Modeling in AutoCAD
+✔ 2D Drafting Details in ArchiCAD
+✔ 2D Drafting Details in AutoCAD
+✔ Quantity Take-off in ArchiCAD
+✔ Quantity Take-off in AutoCAD</p>
+                        <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition" onclick="openModal(3)">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+				
+				
+				
+				    <div class="project-card relative rounded-lg overflow-hidden shadow-md">
+                    <img src="images/SD1.png" 
+                         alt="One Storey Residential Building" 
+                         class="w-full h-64 object-cover">
+                    <div class="project-overlay absolute inset-0 bg-black bg-opacity-70 flex flex-col justify-center items-center opacity-0 transition-opacity p-6">
+                        <h3 class="text-white text-xl font-bold mb-2">One Storey Residential Building</h3>
+                        <p class="text-gray-300 text-center mb-4">Project description.
+
+✔ Render with Lumion
+✔ 3D BIM Modeling in ArchiCAD
+✔ 3D BIM Modeling in Sketchup
+✔ 2D Drafting Details in ArchiCAD
+✔ 2D Drafting Details in AutoCAD
+✔ Quantity Take-off in ArchiCAD
+✔ Quantity Take-off in AutoCAD</p>
+                          <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition" onclick="openModal(4)">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+				
+				
+				<div class="project-card relative rounded-lg overflow-hidden shadow-md">
+                <div class="w-full h-64 bg-gray-200 flex justify-center items-center">
+                    <span class="text-2xl text-gray-500">NDA Project</span>
+                </div>
+                <div class="project-overlay absolute inset-0 bg-black bg-opacity-70 flex flex-col justify-center items-center opacity-0 transition-opacity p-6">
+                    <h3 class="text-white text-xl font-bold mb-2">This Project is under NDA</h3>
+                    <p class="text-gray-300 text-center mb-4">This project cannot be shared due to a Non-Disclosure Agreement. Please contact me for more information.</p>
+                </div>
+            </div>
+				
+            </div>
+        </div>
+    </section>
+
+
+ <!-- Education Section -->
+    <section id="educational" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Educational Background</h2>
+            <div class="max-w-3xl mx-auto">
+              
+                <div class="timeline-item relative pl-8 pb-8">
+                    <div class="absolute left-0 top-0 w-4 h-4 rounded-full bg-blue-600 border-4 border-blue-100"></div>
+                    <h3 class="text-xl font-bold mb-1">Father Satunino Urios University San Francisco Street, Butuan City</h3>
+                    <p class="text-gray-600 mb-2">Bachelor of Science in Nursing (BSN)
+2007-2011</p>
+                  
+                </div>
+                
+                 <div class="timeline-item relative pl-8 pb-8">
+                    <div class="absolute left-0 top-0 w-4 h-4 rounded-full bg-blue-600 border-4 border-blue-100"></div>
+                    <h3 class="text-xl font-bold mb-1">Placer National High School</h3>
+                    <p class="text-gray-600 mb-2">Secondary - 2003-2007</p>
+                  
+                </div>
+                
+             
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Professional Experience</h2>
+            <div class="max-w-3xl mx-auto">
+                <!-- Experience 1 -->
+                <div class="timeline-item relative pl-8 pb-8">
+                    <div class="absolute left-0 top-0 w-4 h-4 rounded-full bg-blue-600 border-4 border-blue-100"></div>
+                    <h3 class="text-xl font-bold mb-1">BIM Modeler | RFB Construction Corporation</h3>
+                    <p class="text-gray-600 mb-2">February 2021 - Present</p>
+        <p class="text-gray-600 mb-2">Fulltime Job; Exposed mainly as BIM Modeler (ArchiCAD)</p>            
+			
+                </div>
+                
+              
+			    <div class="timeline-item relative pl-8 pb-8">
+                    <div class="absolute left-0 top-0 w-4 h-4 rounded-full bg-blue-600 border-4 border-blue-100"></div>
+                    <h3 class="text-xl font-bold mb-1">BIM Modeler | V. M. JHEK Builders</h3>
+                    <p class="text-gray-600 mb-2">May 2016 - February 2021</p>
+        <p class="text-gray-600 mb-2">Fulltime Job; Exposed mainly as BIM Modeler (ArchiCAD)</p>            
+			
+                </div>
+				
+				
+				
+				 <div class="timeline-item relative pl-8 pb-8">
+                    <div class="absolute left-0 top-0 w-4 h-4 rounded-full bg-blue-600 border-4 border-blue-100"></div>
+                    <h3 class="text-xl font-bold mb-1">CAD Junior Trainer | Global Competency Based Training Center Incorporated</h3>
+                    <p class="text-gray-600 mb-2">April 2015 - September 2015</p>
+			
+                </div>
+				
+				
+				 <div class="timeline-item relative pl-8 pb-8">
+                    <div class="absolute left-0 top-0 w-4 h-4 rounded-full bg-blue-600 border-4 border-blue-100"></div>
+                    <h3 class="text-xl font-bold mb-1">Computer Aided Design Operator | Local Government Unit of Butuan</h3>
+                    <p class="text-gray-600 mb-2">March 2015 - May 2016</p>
+			
+                </div>
+				<div class="timeline-item relative pl-8 pb-8">
+                    <div class="absolute left-0 top-0 w-4 h-4 rounded-full bg-blue-600 border-4 border-blue-100"></div>
+                    <h3 class="text-xl font-bold mb-1">Computer Aided Design Operator | Local Government Unit of Placer</h3>
+                    <p class="text-gray-600 mb-2">November 2011 - December 2014</p>
+			
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+<section id="certifications" class="py-20 bg-gray-100">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12 text-blue-600">Certifications & Trainings</h2>
+
+        <!-- ArchiCAD Certifications -->
+        <div class="bg-white p-8 rounded-lg shadow-lg mb-12">
+            <h3 class="text-2xl font-bold text-blue-600 mb-6 flex items-center">
+                <i class="fas fa-cogs text-3xl mr-4"></i> ArchiCAD Certifications
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- ARCHICAD ESSENTIAL SKILLS -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+                    <h4 class="text-xl font-semibold text-blue-600">ARCHICAD ESSENTIAL SKILLS</h4>
+                    <p><strong>Date:</strong> November 8-12, 2021</p>
+                    <p><strong>Instructor:</strong> Paula V. Flores, Sheena Marie P. Tamidles</p>
+                    <p><strong>Company:</strong> Architechnologies Inc.</p>
+                    <p><strong>Contact No.:</strong> +63917-702-7127</p>
+                    <p><strong>Email:</strong> sales@architechnologies.com</p>
+                    <p><strong>Address:</strong> Capitol Site, Cebu City, Philippines</p>
+                </div>
+                
+                <!-- ARCHICAD BASIC SKILLS -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+                    <h4 class="text-xl font-semibold text-blue-600">ARCHICAD BASIC SKILLS</h4>
+                    <p><strong>Date:</strong> 30-Nov-21</p>
+                    <p><strong>Instructor:</strong> Huw Roberts, Gergely Kmethy</p>
+                    <p><strong>Company:</strong> Graphisoft Learn</p>
+                    <p><strong>Address:</strong> Zahony str 7, 1031 Budapest, Hungary</p>
+                </div>
+                
+                <!-- FIRST ARCHICAD PROJECT -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+                    <h4 class="text-xl font-semibold text-blue-600">FIRST ARCHICAD PROJECT</h4>
+                    <p><strong>Date:</strong> 16-Mar-22</p>
+                    <p><strong>Instructor:</strong> Huw Roberts, Gergely Kmethy</p>
+                    <p><strong>Company:</strong> Graphisoft Learn</p>
+                    <p><strong>Address:</strong> Zahony str 7, 1031 Budapest, Hungary</p>
+                </div>
+
+                <!-- BIM FOR CONTRACTORS -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+                    <h4 class="text-xl font-semibold text-blue-600">BIM FOR CONTRACTORS</h4>
+                    <p><strong>Date:</strong> 24-Mar-22</p>
+                    <p><strong>Instructor:</strong> Dennis S. Mayo, Technical Director</p>
+                    <p><strong>Company:</strong> Architechnologies Inc.</p>
+                    <p><strong>Contact No.:</strong> +63917-702-7127</p>
+                    <p><strong>Email:</strong> sales@architechnologies.com</p>
+                    <p><strong>Address:</strong> Capitol Site, Cebu City, Philippines</p>
+                </div>
+
+                <!-- ARCHICAD SCHEDULING -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+                    <h4 class="text-xl font-semibold text-blue-600">ARCHICAD SCHEDULING</h4>
+                    <p><strong>Date:</strong> 5-Apr-22</p>
+                    <p><strong>Instructor:</strong> Paula V. Flores, Sheena Marie P. Tamidles</p>
+                    <p><strong>Company:</strong> Architechnologies Inc.</p>
+                    <p><strong>Contact No.:</strong> +63917-702-7127</p>
+                    <p><strong>Email:</strong> sales@architechnologies.com</p>
+                    <p><strong>Address:</strong> Capitol Site, Cebu City, Philippines</p>
+                </div>
+
+                <!-- GRAPHISOFT CERTIFIED ARCHICAD BIM USER -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+                    <h4 class="text-xl font-semibold text-blue-600">GRAPHISOFT CERTIFIED ARCHICAD BIM USER</h4>
+                    <p><strong>Date:</strong> 23-Dec-22</p>
+                    <p><strong>Instructor:</strong> Gergely Kmethy</p>
+                    <p><strong>Company:</strong> Graphisoft Learn</p>
+                    <p><strong>Address:</strong> Zahony str 7, 1031 Budapest, Hungary</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Revit Certifications -->
+       <!-- Revit Trainings Section -->
+<div class="bg-white p-8 rounded-lg shadow-lg mb-12">
+    <h3 class="text-2xl font-bold text-blue-600 mb-6 flex items-center">
+        <i class="fas fa-cogs text-3xl mr-4"></i> Revit Trainings
+    </h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Revit Seminar 1 -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+            <h4 class="text-xl font-semibold text-blue-600">REVIT BEGINNER TO INTERMEDIATE LEVEL</h4>
+            <p><strong>Date:</strong> 12-Jun-22</p>
+            <p><strong>Instructor:</strong> Milos Temerinski</p>
+            <p><strong>Company:</strong> Balkan Architect</p>
+            <p><strong>Email:</strong> milostemerinski@balkanarchitect.com</p>
+            <p><strong>Address:</strong> Belgrade, Serbia</p>
+        </div>
+
+        <!-- Revit Seminar 2 -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+            <h4 class="text-xl font-semibold text-blue-600">COMPLETE HOUSE IN REVIT</h4>
+            <p><strong>Date:</strong> 15-Jun-22</p>
+            <p><strong>Instructor:</strong> Milos Temerinski</p>
+            <p><strong>Company:</strong> Balkan Architect</p>
+            <p><strong>Email:</strong> milostemerinski@balkanarchitect.com</p>
+            <p><strong>Address:</strong> Belgrade, Serbia</p>
+        </div>
+
+        <!-- Revit Seminar 3 -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+            <h4 class="text-xl font-semibold text-blue-600">ADVANCED GRAPHICS IN REVIT</h4>
+            <p><strong>Date:</strong> 21-Jun-22</p>
+            <p><strong>Instructor:</strong> Milos Temerinski</p>
+            <p><strong>Company:</strong> Balkan Architect</p>
+            <p><strong>Email:</strong> milostemerinski@balkanarchitect.com</p>
+            <p><strong>Address:</strong> Belgrade, Serbia</p>
+        </div>
+
+        <!-- Revit Seminar 4 -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+            <h4 class="text-xl font-semibold text-blue-600">STRUCTURAL STEEL FABRICATION IN REVIT</h4>
+            <p><strong>Date:</strong> 27-Jun-22</p>
+            <p><strong>Instructor:</strong> Milos Temerinski</p>
+            <p><strong>Company:</strong> Balkan Architect</p>
+            <p><strong>Email:</strong> milostemerinski@balkanarchitect.com</p>
+            <p><strong>Address:</strong> Belgrade, Serbia</p>
+        </div>
+
+        <!-- Revit Seminar 5 -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+            <h4 class="text-xl font-semibold text-blue-600">OFFICE BLDG. DOCUMENTATION IN REVIT</h4>
+            <p><strong>Date:</strong> 2-Jan-23</p>
+            <p><strong>Instructor:</strong> Milos Temerinski</p>
+            <p><strong>Company:</strong> Balkan Architect</p>
+            <p><strong>Email:</strong> milostemerinski@balkanarchitect.com</p>
+            <p><strong>Address:</strong> Belgrade, Serbia</p>
+        </div>
+
+        <!-- Revit Seminar 6 -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+            <h4 class="text-xl font-semibold text-blue-600">CONCRETE STRUCTURES IN REVIT MASTERCLASS</h4>
+            <p><strong>Date:</strong> 8-Jan-23</p>
+            <p><strong>Instructor:</strong> Milos Temerinski</p>
+            <p><strong>Company:</strong> Balkan Architect</p>
+            <p><strong>Email:</strong> milostemerinski@balkanarchitect.com</p>
+            <p><strong>Address:</strong> Belgrade, Serbia</p>
+        </div>
+
+        <!-- Revit Seminar 7 -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+            <h4 class="text-xl font-semibold text-blue-600">REVIT INTERMEDIATE TO ADVANCE LEVEL</h4>
+            <p><strong>Date:</strong> 17-Jan-23</p>
+            <p><strong>Instructor:</strong> Milos Temerinski</p>
+            <p><strong>Company:</strong> Balkan Architect</p>
+            <p><strong>Email:</strong> milostemerinski@balkanarchitect.com</p>
+            <p><strong>Address:</strong> Belgrade, Serbia</p>
+        </div>
+
+        <!-- Revit Seminar 8 -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+            <h4 class="text-xl font-semibold text-blue-600">SCHEDULES IN REVIT</h4>
+            <p><strong>Date:</strong> 18-Jan-23</p>
+            <p><strong>Instructor:</strong> Milos Temerinski</p>
+            <p><strong>Company:</strong> Balkan Architect</p>
+            <p><strong>Email:</strong> milostemerinski@balkanarchitect.com</p>
+            <p><strong>Address:</strong> Belgrade, Serbia</p>
+        </div>
+
+        <!-- Revit Seminar 9 -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+            <h4 class="text-xl font-semibold text-blue-600">STAIRS AND RAILINGS IN REVIT</h4>
+            <p><strong>Date:</strong> 22-Jan-23</p>
+            <p><strong>Instructor:</strong> Milos Temerinski</p>
+            <p><strong>Company:</strong> Balkan Architect</p>
+            <p><strong>Email:</strong> milostemerinski@balkanarchitect.com</p>
+            <p><strong>Address:</strong> Belgrade, Serbia</p>
+        </div>
+
+        <!-- Revit Seminar 10 -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+            <h4 class="text-xl font-semibold text-blue-600">REVIT DETAILING MASTERCLASS</h4>
+            <p><strong>Date:</strong> 23-Jan-23</p>
+            <p><strong>Instructor:</strong> Milos Temerinski</p>
+            <p><strong>Company:</strong> Balkan Architect</p>
+            <p><strong>Email:</strong> milostemerinski@balkanarchitect.com</p>
+            <p><strong>Address:</strong> Belgrade, Serbia</p>
+        </div>
+
+        <!-- Revit Seminar 11 -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+            <h4 class="text-xl font-semibold text-blue-600">REVIT ROOF MASTERCLASS</h4>
+            <p><strong>Date:</strong> 25-Jan-23</p>
+            <p><strong>Instructor:</strong> Milos Temerinski</p>
+            <p><strong>Company:</strong> Balkan Architect</p>
+            <p><strong>Email:</strong> milostemerinski@balkanarchitect.com</p>
+            <p><strong>Address:</strong> Belgrade, Serbia</p>
+        </div>
+
+        <!-- Revit Seminar 12 -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+            <h4 class="text-xl font-semibold text-blue-600">REVIT MATERIALS MASTERCLASS</h4>
+            <p><strong>Date:</strong> 30-Jan-23</p>
+            <p><strong>Instructor:</strong> Milos Temerinski</p>
+            <p><strong>Company:</strong> Balkan Architect</p>
+            <p><strong>Email:</strong> milostemerinski@balkanarchitect.com</p>
+            <p><strong>Address:</strong> Belgrade, Serbia</p>
+        </div>
+
+        <!-- Revit Seminar 13 -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+            <h4 class="text-xl font-semibold text-blue-600">REVIT TEMPLATE CREATION</h4>
+            <p><strong>Date:</strong> 31-Jan-23</p>
+            <p><strong>Instructor:</strong> Milos Temerinski</p>
+            <p><strong>Company:</strong> Balkan Architect</p>
+            <p><strong>Email:</strong> milostemerinski@balkanarchitect.com</p>
+            <p><strong>Address:</strong> Belgrade, Serbia</p>
+        </div>
+
+        <!-- Revit Seminar 14 -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+            <h4 class="text-xl font-semibold text-blue-600">REVIT FAMILY EDITOR</h4>
+            <p><strong>Date:</strong> 5-Feb-23</p>
+            <p><strong>Instructor:</strong> Milos Temerinski</p>
+            <p><strong>Company:</strong> Balkan Architect</p>
+            <p><strong>Email:</strong> milostemerinski@balkanarchitect.com</p>
+            <p><strong>Address:</strong> Belgrade, Serbia</p>
+        </div>
+
+        <!-- Revit Seminar 15 -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+            <h4 class="text-xl font-semibold text-blue-600">REVIT MEP-PLUMBING</h4>
+            <p><strong>Date:</strong> 7-Mar-23</p>
+            <p><strong>Instructor:</strong> Milos Temerinski</p>
+            <p><strong>Company:</strong> Balkan Architect</p>
+            <p><strong>Email:</strong> milostemerinski@balkanarchitect.com</p>
+            <p><strong>Address:</strong> Belgrade, Serbia</p>
+        </div>
+
+        <!-- Revit Seminar 16 -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+            <h4 class="text-xl font-semibold text-blue-600">KITCHEN INTERIOR DESIGN IN REVIT</h4>
+            <p><strong>Date:</strong> 13-Mar-23</p>
+            <p><strong>Instructor:</strong> Milos Temerinski</p>
+            <p><strong>Company:</strong> Balkan Architect</p>
+            <p><strong>Email:</strong> milostemerinski@balkanarchitect.com</p>
+            <p><strong>Address:</strong> Belgrade, Serbia</p>
+        </div>
+
+        <!-- Revit Seminar 17 -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+            <h4 class="text-xl font-semibold text-blue-600">ADVANCED REVIT CONCEPTUAL MASSING MODELING</h4>
+            <p><strong>Date:</strong> 16-Mar-23</p>
+            <p><strong>Instructor:</strong> Milos Temerinski</p>
+            <p><strong>Company:</strong> Balkan Architect</p>
+            <p><strong>Email:</strong> milostemerinski@balkanarchitect.com</p>
+            <p><strong>Address:</strong> Belgrade, Serbia</p>
+        </div>
+
+        <!-- Revit Seminar 18 -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+            <h4 class="text-xl font-semibold text-blue-600">SITE DESIGN AND COORDINATION IN REVIT</h4>
+            <p><strong>Date:</strong> 26-Mar-23</p>
+            <p><strong>Instructor:</strong> Milos Temerinski</p>
+            <p><strong>Company:</strong> Balkan Architect</p>
+            <p><strong>Email:</strong> milostemerinski@balkanarchitect.com</p>
+            <p><strong>Address:</strong> Belgrade, Serbia</p>
+        </div>
+
+        <!-- Revit Seminar 19 -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+            <h4 class="text-xl font-semibold text-blue-600">ADVANCE PARAMETRIC WINDOW FAMILY CREATION IN REVIT</h4>
+            <p><strong>Date:</strong> 26-Mar-23</p>
+            <p><strong>Instructor:</strong> Milos Temerinski</p>
+            <p><strong>Company:</strong> Balkan Architect</p>
+            <p><strong>Email:</strong> milostemerinski@balkanarchitect.com</p>
+            <p><strong>Address:</strong> Belgrade, Serbia</p>
+        </div>
+
+        <!-- Revit Seminar 20 -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+            <h4 class="text-xl font-semibold text-blue-600">LIGHT FAMILIES IN REVIT</h4>
+            <p><strong>Date:</strong> 27-Mar-23</p>
+            <p><strong>Instructor:</strong> Milos Temerinski</p>
+            <p><strong>Company:</strong> Balkan Architect</p>
+            <p><strong>Email:</strong> milostemerinski@balkanarchitect.com</p>
+            <p><strong>Address:</strong> Belgrade, Serbia</p>
+        </div>
+
+        <!-- Revit Seminar 21 -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+            <h4 class="text-xl font-semibold text-blue-600">ADAPTIVE COMPONENTS IN REVIT</h4>
+            <p><strong>Date:</strong> 27-Mar-23</p>
+            <p><strong>Instructor:</strong> Milos Temerinski</p>
+            <p><strong>Company:</strong> Balkan Architect</p>
+            <p><strong>Email:</strong> milostemerinski@balkanarchitect.com</p>
+            <p><strong>Address:</strong> Belgrade, Serbia</p>
+        </div>
+
+        <!-- Revit Seminar 22 -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+            <h4 class="text-xl font-semibold text-blue-600">HEROIC FAMILIES FOR REVIT</h4>
+            <p><strong>Date:</strong> 8-Feb-24</p>
+            <p><strong>Instructor:</strong> Nicolas Catellier</p>
+            <p><strong>Company:</strong> Bimpure</p>
+            <p><strong>Email:</strong> nick@bimpure.com</p>
+            <p><strong>Address:</strong> 365 Rue Bouffard, Quebec, Canada</p>
+        </div>
+
+    </div>
+</div>
+
+
+        <!-- Other Certifications -->
+       <!-- Other Certifications Section -->
+<div class="bg-white p-8 rounded-lg shadow-lg mb-12">
+    <h3 class="text-2xl font-bold text-purple-600 mb-6 flex items-center">
+        <i class="fas fa-briefcase text-3xl mr-4"></i> Other Certifications & Trainings
+    </h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Advanced Computer Education -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+            <h4 class="text-xl font-semibold text-purple-600">Advanced Computer Education</h4>
+            <p><strong>Date:</strong> January 06-April 04, 2014</p>
+            <p><strong>Instructor:</strong> Engr. Timothy James M. Madrd</p>
+            <p><strong>Company:</strong> Livelihood Training and Productivity Center</p>
+            <p><strong>Contact No.:</strong> 0926-830-3830 / 0919-697-5883</p>
+            <p><strong>Address:</strong> Km.3 Luna, Surigao del Norte, Philippines</p>
+        </div>
+
+        <!-- Technical Drafting (Autocad) NCII -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+            <h4 class="text-xl font-semibold text-purple-600">Technical Drafting (Autocad) NCII</h4>
+            <p><strong>Date:</strong> September 28-December 11, 2014</p>
+            <p><strong>Instructor:</strong> Engr. Timothy James M. Madrd</p>
+            <p><strong>Company:</strong> Global Competency Based Training Center Inc.</p>
+            <p><strong>Contact No.:</strong> 0926-830-3830 / 0919-697-5883</p>
+            <p><strong>Address:</strong> Ochoa Ave., Butuan City, Philippines</p>
+        </div>
+
+        <!-- CONSTRUCTION PROJECT MANAGEMENT 101 -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+            <h4 class="text-xl font-semibold text-purple-600">CONSTRUCTION PROJECT MANAGEMENT 101</h4>
+            <p><strong>Date:</strong> 5-Apr-22</p>
+            <p><strong>Instructor:</strong> RCE, RMP, ME-1, SO-2, (PMP), (CLSSBB), (CSM)</p>
+            <p><strong>Company:</strong> MST CONNECT</p>
+            <p><strong>Contact No.:</strong> 0926-830-3830 / 0919-697-5883</p>
+            <p><strong>Email:</strong> mstconnectph@gmail.com</p>
+            <p><strong>Address:</strong> Angeles City, Philippines</p>
+        </div>
+
+        <!-- Bluebeam for Estimators -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+            <h4 class="text-xl font-semibold text-purple-600">Bluebeam for Estimators</h4>
+            <p><strong>Date:</strong> 25-Nov-24</p>
+            <p><strong>Instructor:</strong> Bluebeam University</p>
+            <p><strong>Company:</strong> The Nemetschek Group</p>
+            <p><strong>Contact No.:</strong> +49 89 540459-0</p>
+            <p><strong>Email:</strong> contact@nemetschek.com</p>
+            <p><strong>Address:</strong> Konrad-Zuse-Platz 1, 81829 Munich, Germany</p>
+        </div>
+    </div>
+</div>
+
+    </div>
+</section>
+
+
+
+
+    <!-- Skills Section -->
+    <!-- Skills Section -->
+<section id="skills" class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">Technical Skills</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 max-w-5xl mx-auto">
+            <!-- Skill 1: ArchiCAD -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                <div class="flex items-center mb-4">
+                    <i class="fab fa-autoprefixer text-blue-600 text-2xl mr-3"></i> <!-- Icon for ArchiCAD -->
+                    <h3 class="text-xl font-bold">ArchiCAD</h3>
+                </div>
+                <p class="text-gray-600">BIM Software for architectural design and construction.</p>
+            </div>
+
+            <!-- Skill 2: SketchUp -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                <div class="flex items-center mb-4">
+                    <i class="fab fa-sketch text-blue-600 text-2xl mr-3"></i> <!-- Icon for SketchUp -->
+                    <h3 class="text-xl font-bold">SketchUp</h3>
+                </div>
+                <p class="text-gray-600">3D modeling software used in architectural design.</p>
+            </div>
+
+            <!-- Skill 3: Autodesk AutoCAD -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                <div class="flex items-center mb-4">
+                    <i class="fas fa-drafting-compass text-blue-600 text-2xl mr-3"></i> <!-- Icon for AutoCAD -->
+                    <h3 class="text-xl font-bold">Autodesk AutoCAD</h3>
+                </div>
+                <p class="text-gray-600">Leading CAD software for drafting and design.</p>
+            </div>
+
+            <!-- Skill 4: V-Ray -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                <div class="flex items-center mb-4">
+                    <i class="fas fa-palette text-blue-600 text-2xl mr-3"></i> <!-- Icon for V-Ray -->
+                    <h3 class="text-xl font-bold">V-Ray</h3>
+                </div>
+                <p class="text-gray-600">Rendering software for high-quality visualizations.</p>
+            </div>
+
+            <!-- Skill 5: Adobe Photoshop -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                <div class="flex items-center mb-4">
+                    <i class="fab fa-photoshop text-blue-600 text-2xl mr-3"></i> <!-- Icon for Photoshop -->
+                    <h3 class="text-xl font-bold">Adobe Photoshop</h3>
+                </div>
+                <p class="text-gray-600">Graphic design software used for image editing and manipulation.</p>
+            </div>
+
+            <!-- Skill 6: Engineering & Architecture -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                <div class="flex items-center mb-4">
+                    <i class="fas fa-hard-hat text-blue-600 text-2xl mr-3"></i> <!-- Icon for Engineering & Architecture -->
+                    <h3 class="text-xl font-bold">Engineering & Architecture</h3>
+                </div>
+                <p class="text-gray-600">Expertise in building designs and structural engineering.</p>
+            </div>
+
+            <!-- Skill 7: CAD Conversion -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                <div class="flex items-center mb-4">
+                    <i class="fas fa-exchange-alt text-blue-600 text-2xl mr-3"></i> <!-- Icon for CAD Conversion -->
+                    <h3 class="text-xl font-bold">CAD Conversion</h3>
+                </div>
+                <p class="text-gray-600">Converting files between different CAD software formats.</p>
+            </div>
+
+            <!-- Skill 8: Construction Document Preparation -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                <div class="flex items-center mb-4">
+                    <i class="fas fa-file-signature text-blue-600 text-2xl mr-3"></i> <!-- Icon for Document Prep -->
+                    <h3 class="text-xl font-bold">Construction Document Preparation</h3>
+                </div>
+                <p class="text-gray-600">Creating and managing documents related to construction projects.</p>
+            </div>
+
+            <!-- Skill 9: BIM Quantity Takeoff -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                <div class="flex items-center mb-4">
+                    <i class="fas fa-calculator text-blue-600 text-2xl mr-3"></i> <!-- Icon for Quantity Takeoff -->
+                    <h3 class="text-xl font-bold">BIM Quantity Takeoff</h3>
+                </div>
+                <p class="text-gray-600">Estimating material quantities from BIM models.</p>
+            </div>
+
+            <!-- Skill 10: 2D Drafting -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                <div class="flex items-center mb-4">
+                    <i class="fas fa-pencil-alt text-blue-600 text-2xl mr-3"></i> <!-- Icon for 2D Drafting -->
+                    <h3 class="text-xl font-bold">2D Drafting</h3>
+                </div>
+                <p class="text-gray-600">Producing detailed 2D technical drawings for construction projects.</p>
+            </div>
+
+            <!-- Skill 11: High-Quality Rendering -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                <div class="flex items-center mb-4">
+                    <i class="fas fa-image text-blue-600 text-2xl mr-3"></i> <!-- Icon for Rendering -->
+                    <h3 class="text-xl font-bold">High-Quality Rendering</h3>
+                </div>
+                <p class="text-gray-600">Creating photorealistic renders for architectural visualizations.</p>
+            </div>
+
+            <!-- Skill 12: Construction Estimating -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                <div class="flex items-center mb-4">
+                    <i class="fas fa-calculator text-blue-600 text-2xl mr-3"></i> <!-- Icon for Estimating -->
+                    <h3 class="text-xl font-bold">Construction Estimating</h3>
+                </div>
+                <p class="text-gray-600">Estimating the cost of construction projects based on plans.</p>
+            </div>
+
+            <!-- Skill 13: Microsoft Office -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                <div class="flex items-center mb-4">
+                    <i class="fab fa-microsoft text-blue-600 text-2xl mr-3"></i> <!-- Icon for Microsoft Office -->
+                    <h3 class="text-xl font-bold">Microsoft Office</h3>
+                </div>
+                <p class="text-gray-600">Proficient in Microsoft Word, Excel, and PowerPoint for documentation and presentations.</p>
+            </div>
+
+            <!-- Skill 14: Structural Detailing -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                <div class="flex items-center mb-4">
+                    <i class="fas fa-cogs text-blue-600 text-2xl mr-3"></i> <!-- Icon for Structural Detailing -->
+                    <h3 class="text-xl font-bold">Structural Detailing</h3>
+                </div>
+                <p class="text-gray-600">Creating detailed drawings for structural elements in construction projects.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Why Choose Me Section -->
+<section id="why-choose-me" class="py-20 bg-gray-100">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">Why Should You Choose Me?</h2>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Personal Traits -->
+            <div class="bg-white p-8 rounded-lg shadow-md">
+                <h3 class="text-2xl font-bold text-blue-600 mb-6">Key Traits</h3>
+                <ul class="space-y-4 text-gray-600">
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                        Persistent
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                        Determined
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                        Proactive
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                        Problem Solver
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                        Attentive to Detail
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                        Flexible
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                        Open to Changes
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                        Thorough Understanding of CAD Software
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Services I Offer -->
+            <div class="bg-white p-8 rounded-lg shadow-md">
+                <h3 class="text-2xl font-bold text-blue-600 mb-6">Services I Provide</h3>
+                <ul class="space-y-4 text-gray-600">
+                    <li class="flex items-start">
+                        <i class="fas fa-tools text-blue-600 mr-3"></i>
+                        Plans & Detailing for Renovations, New Builds (Commercial & Residential)
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-file-alt text-blue-600 mr-3"></i>
+                        Construction Documents
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-lightbulb text-blue-600 mr-3"></i>
+                        Concept Design
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-pencil-alt text-blue-600 mr-3"></i>
+                        2D CAD Drafting
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-cogs text-blue-600 mr-3"></i>
+                        3D CAD Modeling
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-calendar-check text-blue-600 mr-3"></i>
+                        Scheduling & Take-Offs
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-exchange-alt text-blue-600 mr-3"></i>
+                        Converting Old PDFs Into Revit, SketchUp, and ArchiCAD Models
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-exchange-alt text-blue-600 mr-3"></i>
+                        Converting CAD Drawings Into SketchUp, Revit, and ArchiCAD Models
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-exchange-alt text-blue-600 mr-3"></i>
+                        Converting Hand-Drawn Sketches Into AutoCAD, Revit, SketchUp, and ArchiCAD Models
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-eye text-blue-600 mr-3"></i>
+                        Architectural Visualization Presentation Using Lumion and Enscape
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-home text-blue-600 mr-3"></i>
+                        Small-Scale or Large-Scale Projects Welcome
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CAD Software -->
+        <div class="mt-12 bg-white p-8 rounded-lg shadow-md">
+            <h3 class="text-2xl font-bold text-blue-600 mb-6">CAD Software Expertise</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 text-gray-600">
+                <div class="flex items-center">
+                    <i class="fas fa-cogs text-blue-600 text-2xl mr-2"></i>
+                    AutoCAD
+                </div>
+                <div class="flex items-center">
+                    <i class="fab fa-autoprefixer text-blue-600 text-2xl mr-2"></i>
+                    Revit
+                </div>
+                <div class="flex items-center">
+                    <i class="fab fa-sketch text-blue-600 text-2xl mr-2"></i>
+                    ArchiCAD
+                </div>
+                <div class="flex items-center">
+                    <i class="fab fa-sketch text-blue-600 text-2xl mr-2"></i>
+                    SketchUp
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-eye-dropper text-blue-600 text-2xl mr-2"></i>
+                    Enscape
+                </div>
+                <div class="flex items-center">
+                    <i class="fab fa-phoenix-framework text-blue-600 text-2xl mr-2"></i>
+                    Lumion
+                </div>
+                <div class="flex items-center">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Adobe_Photoshop_CC_icon.svg" 
+     alt="Photoshop Logo" 
+     class="w-10 h-10 rounded text-blue-600 text-2xl mr-2" />
+                    Adobe Photoshop
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Testimonial Section -->
+    <section id="testimonials" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">What People Are Saying</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="images/avatar.png" alt="Person 1" class="w-16 h-16 rounded-full mr-4">
+                        <div>
+                            <h3 class="text-xl font-bold">John Doe</h3>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">Albert has been an exceptional contributor to our team. His skills in BIM modeling and drafting are top-notch. Highly recommended!</p>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="images/avatar.png" alt="Person 2" class="w-16 h-16 rounded-full mr-4">
+                        <div>
+                            <h3 class="text-xl font-bold">Jane Smith</h3>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">Working with Albert was a pleasure. His attention to detail and the quality of his work exceeded our expectations every time.</p>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="images/avatar.png" alt="Person 3" class="w-16 h-16 rounded-full mr-4">
+                        <div>
+                            <h3 class="text-xl font-bold">Mark Johnson</h3>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">Albert brings a level of creativity and professionalism that is hard to match. His work truly stands out in every project.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Contact Section -->
+   <!-- Contact Section -->
+<section id="contact" class="py-20 bg-gray-100">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">Get In Touch</h2>
+        <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-md overflow-hidden">
+            <div class="flex flex-col md:flex-row">
+                <!-- Left Column (Contact Information) -->
+                <div class="md:w-1/2 bg-blue-600 text-white p-8">
+                    <h3 class="text-2xl font-bold mb-4">Contact Information</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-3"></i>
+                            <a href="https://mail.google.com/mail/u/0/?ogbl#inbox"><div>
+                                <p class="font-semibold">Email</p>
+                                <p>albertchristianbesmanos@gmail.com</p>
+							</div>
+							</a>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-phone-alt mt-1 mr-3"></i>
+                            <div>
+                                <p class="font-semibold">Phone</p>
+                                <p>0938-303-0013/0976-453-0411</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3"></i>
+                            <div>
+                                <p class="font-semibold">Location</p>
+                                <p>Bugas-Bugas,Placer Surigao del Norte, Philippines</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <h4 class="text-xl font-bold mb-4">Connect With Me</h4>
+                        <div class="flex space-x-4">
+                            <a href="https://www.linkedin.com/in/albert-christian-besmanos-b20690232/" class="bg-white text-blue-600 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-50 transition">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://www.upwork.com/freelancers/~0100986dbead127663?mp_source=share" class="bg-white text-blue-600 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-50 transition">
+                               <img src="https://www.upwork.com/favicon.ico" alt="Upwork logo" class="w-10 h-10 rounded-full" />
+
+                            </a>
+                            <a href="https://www.facebook.com/albert.christian.besmanos" class="bg-white text-blue-600 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-50 transition">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+							
+							  <a href="https://www.facebook.com/albert.christian.besmanos" target="_blank"
+     class="bg-white text-blue-600 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-50 transition">
+    <i class="fab fa-facebook-messenger"></i>
+  </a>
+  
+    <a href="https://www.onlinejobs.ph/jobseekers/info/3577272" target="_blank"
+     class="bg-white text-blue-600 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-50 transition">
+    <i class="fas fa-globe"></i>
+  </a>
+
+  <!-- JobStreet (no official FA brand icon, so using a briefcase) -->
+  <a href="https://ph.jobstreet.com/profile/albertchristian-besmanos-lYld8h0hf6" target="_blank"
+     class="bg-white text-blue-600 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-50 transition">
+    <i class="fas fa-briefcase"></i>
+  </a>
+  
+  
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column (Avatar) -->
+                <div class="md:w-1/2 p-8 flex justify-center items-center">
+                    <img src="images/avatar.png" 
+                         alt="Profile Image"
+                         class="w-48 h-48 rounded-full shadow-lg">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-ruler-combined text-blue-400 text-2xl"></i>
+                        <span class="text-xl font-bold">Albert Christian B.</span>
+                    </div>
+                    <p class="text-gray-400 mt-2">Proficient CAD Specialist and Experienced BIM Modeler</p>
+                </div>
+                <div class="flex space-x-6">
+                   <a href="#home" class="block py-2 hover:text-blue-600 transition">Home</a>
+
+                <a href="#projects" class="block py-2 hover:text-blue-600 transition">Projects</a>
+                <a href="#educational" class="block py-2 hover:text-blue-600 transition">Education</a>
+
+                <a href="#experience" class="block py-2 hover:text-blue-600 transition">Experience</a>
+                <a href="#certifications" class="block py-2 hover:text-blue-600 transition">Certifications</a>
+                <a href="#skills" class="block py-2 hover:text-blue-600 transition">Skills</a>
+                <a href="#why-choose-me" class="block py-2 hover:text-blue-600 transition">Why Choose me?</a>
+
+                <a href="#contact" class="block py-2 hover:text-blue-600 transition">Contact</a>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Albert Christian B.</p>
+            </div>
+        </div>
+    </footer>
+<div id="projectModal" class="modal fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 px-4">
+        <div class="modal-content bg-white rounded-lg shadow-xl max-w-4xl w-full overflow-hidden">
+            <div class="flex justify-between items-center border-b px-6 py-4">
+                <h3 id="modalTitle" class="text-xl font-bold"></h3>
+                <button id="closeModal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="modal-content-container p-6">
+                <!-- Left Column (Description) -->
+                <div class="w-1/2 pr-4">
+                    <h4 class="font-bold text-xl mb-4">Project Details</h4>
+                    <ul id="modalDescription" class="text-gray-600 space-y-2"></ul>
+					
+                    <p id="modalAdditionalDescription" class="mt-4 text-gray-600"></p>
+					
+					
+                </div>
+                <!-- Right Column (Project Images) -->
+                <div class="w-1/2 pl-4">
+                    <div id="modalImages" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Images will be populated dynamically -->
+                    </div>
+                </div>
+            </div>
+            <div class="bg-gray-50 px-6 py-4 flex justify-end">
+                <button id="closeModalBtn" class="bg-blue-600 text-white px-4 py-2 rounded-md">Close</button>
+            </div>
+        </div>
+    </div>
+    <!-- About Myself Modal -->
+    <div id="aboutModal" class="modal fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 px-4">
+        <div class="modal-content bg-white rounded-lg shadow-xl max-w-4xl w-full overflow-hidden">
+            <div class="flex justify-between items-center border-b border-gray-200 px-6 py-4">
+                <h3 class="text-xl font-bold">About Myself</h3>
+                <button id="closeModal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <div class="aspect-w-16 aspect-h-9 mb-6">
+                    <iframe id="aboutVideo" class="w-full h-96" src="https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="prose max-w-none">
+                    <h4 class="text-lg font-bold mb-2">Professional Philosophy</h4>
+                    <p class="mb-4">With over 8 years of experience in architectural drafting and design, I believe in creating spaces that are not only aesthetically pleasing but also functional and sustainable. My approach combines technical precision with creative problem-solving to deliver designs that meet client needs while adhering to building codes and regulations.</p>
+                    
+                    <h4 class="text-lg font-bold mb-2">Education</h4>
+                    <ul class="list-disc pl-5 mb-4">
+                        <li>Bachelor of Science in Architectural Technology - New York Institute of Technology (2014)</li>
+                        <li>Certified AutoCAD Professional (2015)</li>
+                        <li>LEED Green Associate (2018)</li>
+                    </ul>
+                    
+                    <h4 class="text-lg font-bold mb-2">Personal Interests</h4>
+                    <p>When I'm not drafting, you can find me exploring urban architecture, photographing interesting buildings, or volunteering with Habitat for Humanity. I'm passionate about sustainable design and enjoy staying updated with the latest advancements in building technology.</p>
+                </div>
+            </div>
+            <div class="bg-gray-50 px-6 py-4 flex justify-end">
+                <button id="closeModalBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+<!-- somewhere near the bottom of the page -->
+     
+ <script type="text/javascript">
+    // array of 5 projects
+    const projectDetails = [
+      {
+        title: 'Repair and Renovation',
+        description: '3D BIM Modeling in ArchiCAD ✔ 3D BIM Modeling in Sketchup ✔ 2D Drafting Details in ArchiCAD ✔ 2D Drafting Details in AutoCAD ✔ Quantity Take-off in ArchiCAD ✔ Quantity Take-off in AutoCAD',
+        additionalDescription: 'Client: XYZ…',
+        images: ['images/RAR1.png','images/RAR2.png','images/RAR3.png']
+      },
+      {
+        title: 'Two Storey Residential Building',
+        description: '3D BIM Modeling in ArchiCAD ✔ 3D BIM Modeling in Sketchup ✔ 2D Drafting Details in ArchiCAD ✔ 2D Drafting Details in AutoCAD ✔ Quantity Take-off in ArchiCAD ✔ Quantity Take-off in AutoCAD',
+        additionalDescription: 'Location: Placer…',
+        images: ['images/TRSB1.png','images/TRSB2.png']
+      },
+      {
+        title: 'Plumbing Works 2D Detailing',
+        description: '3D BIM Modeling in ArchiCAD ✔ 3D BIM Modeling in Sketchup ✔ 2D Drafting Details in ArchiCAD ✔ 2D Drafting Details in AutoCAD ✔ Quantity Take-off in ArchiCAD ✔ Quantity Take-off in AutoCAD',
+        additionalDescription: '',
+        images: ['images/PWD1.png','images/PWD2.png']
+      },
+      {
+        title: 'Structural 2D Detailing',
+        description: '3D BIM Modeling in ArchiCAD ✔ 3D BIM Modeling in Sketchup ✔ 2D Drafting Details in ArchiCAD ✔ 2D Drafting Details in AutoCAD ✔ Quantity Take-off in ArchiCAD ✔ Quantity Take-off in AutoCAD',
+        additionalDescription: '',
+        images: ['images/SD1.png','images/SD2.png','images/SD3.png','images/SD4.png','images/SD5.png']
+      },
+      {
+        title: 'One Storey Residential Building',
+        description: '3D BIM Modeling in ArchiCAD ✔ 3D BIM Modeling in Sketchup ✔ 2D Drafting Details in ArchiCAD ✔ 2D Drafting Details in AutoCAD ✔ Quantity Take-off in ArchiCAD ✔ Quantity Take-off in AutoCAD',
+        additionalDescription: '',
+        images: ['images/ORB1.png','images/ORB2.png','images/ORB3.png','images/ORB4.png','images/ORB5.png']
+      }
+    ];
+
+       // Open the modal and populate it with project details
+        function openModal(i) {
+            const p = projectDetails[i];
+            document.getElementById('modalTitle').textContent = p.title;
+
+                const description = p.description.split('✔').map(line => {
+        return line.trim() ? `<li class="text-gray-600">${line.trim()}</li>` : '';
+    }).join('');
+            document.getElementById('modalDescription').innerHTML = description;
+
+
+            document.getElementById('modalAdditionalDescription').textContent = p.additionalDescription;
+
+            // Populate images
+            const gallery = document.getElementById('modalImages');
+            gallery.innerHTML = '';
+            p.images.forEach(src => {
+                const img = document.createElement('img');
+                img.src = src;
+                img.className = 'w-full h-auto rounded-lg shadow-md cursor-pointer';
+                img.onclick = () => enlargeImage(src);  // Enlarge image on click
+                gallery.appendChild(img);
+            });
+
+            // Show the modal
+            const modal = document.getElementById('projectModal');
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Enlarge an image when clicked
+        function enlargeImage(src) {
+            const enlargedImage = document.createElement('img');
+            enlargedImage.src = src;
+            enlargedImage.className = 'w-full max-h-full object-contain cursor-pointer';
+            const modalOverlay = document.createElement('div');
+            modalOverlay.className = 'fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50';
+            modalOverlay.appendChild(enlargedImage);
+
+            document.body.appendChild(modalOverlay);
+
+            // Close the enlarged image on click
+            modalOverlay.addEventListener('click', () => {
+                modalOverlay.remove();
+            });
+        }
+
+        // Close the modal function
+        function closeModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.remove('open');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.getElementById('closeModal').onclick = closeModal;
+        document.getElementById('closeModalBtn').onclick = closeModal;
+    </script>
+
+    <script>
+        // Modal functionality
+        const aboutBtn = document.getElementById('aboutBtn');
+        const aboutModal = document.getElementById('aboutModal');
+        const closeModal = document.getElementById('closeModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const aboutVideo = document.getElementById('aboutVideo');
+        
+        aboutBtn.addEventListener('click', () => {
+            aboutModal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        function closeModalFunc() {
+            aboutModal.classList.remove('open');
+            document.body.style.overflow = 'auto';
+            // Pause video when modal closes
+            aboutVideo.src = aboutVideo.src;
+        }
+        
+        closeModal.addEventListener('click', closeModalFunc);
+        closeModalBtn.addEventListener('click', closeModalFunc);
+        
+        // Close modal when clicking outside content
+        aboutModal.addEventListener('click', (e) => {
+            if (e.target === aboutModal) {
+                closeModalFunc();
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
